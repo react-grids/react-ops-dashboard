@@ -2,6 +2,10 @@
 
 > **TL;DR** — **NEBULA OPS** is a fictional, real‑time operations dashboard built with **React 19**, **Vite**, **TypeScript**, and **[Ignite UI for React](https://www.infragistics.com/products/ignite-ui-react)**. It pairs a feature‑rich **React Data Grid** (row grouping, pinned columns, multi‑column header groups, Excel‑style filtering, per‑row sparklines) with a drag‑and‑drop **React Layout / Tile Manager** that lets users reorder, resize, maximize, and persist every widget. This post walks through how it's built, which components do the heavy lifting, and the gotchas worth knowing.
 
+**🚀 [View the live demo →](https://react-grids.github.io/react-ops-dashboard/)**
+
+Try it yourself: drag a tile by its header to reorder, resize from the edges, maximize any widget, watch the traffic chart stream live, and flip Light/Dark on the Settings page.
+
 ![NEBULA OPS — a real-time React dashboard built with the Ignite UI for React Data Grid and Tile Manager, showing KPI cards, a live streaming area chart, a donut chart, a grouped data grid, sensor health bars, and a treemap service map](docs/images/nebula-ops-dashboard.png)
 
 ---
@@ -155,6 +159,8 @@ One important nuance: the runtime theme API restyles the components' shadow DOM 
 ---
 
 ## Getting started
+
+> **Live demo:** [react-grids.github.io/react-ops-dashboard](https://react-grids.github.io/react-ops-dashboard/) — deployed automatically from `master` via GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
 
 ```bash
 # 1. Install dependencies
