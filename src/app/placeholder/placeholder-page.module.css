@@ -1,0 +1,31 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 60vh;
+}
+
+.card {
+  text-align: center;
+  padding: 48px 56px;
+  border-radius: 16px;
+  background: var(--neb-panel);
+  border: 1px solid var(--neb-border);
+}
+
+.icon {
+  font-size: 2.4rem;
+  color: var(--neb-cyan);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sub {
+  color: var(--neb-text-dim);
+  margin-bottom: 24px;
+}

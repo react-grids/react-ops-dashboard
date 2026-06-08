@@ -1,0 +1,130 @@
+.shell {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------------- Side nav (IgrNavDrawer) ---------------- */
+.drawer {
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 14px 16px;
+  border-bottom: 1px solid var(--neb-border);
+}
+
+.brandMark {
+  --size: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--neb-purple), var(--neb-cyan));
+  box-shadow: 0 4px 14px rgba(22, 147, 212, 0.35);
+}
+
+.collapseBtn {
+  margin-left: auto;
+  color: var(--neb-text-faint);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.brandName {
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.4px;
+}
+.brandSub {
+  font-size: 0.72rem;
+  color: var(--neb-text-dim);
+}
+
+.menuLabel {
+  padding: 16px 16px 8px;
+  font-size: 0.68rem;
+  letter-spacing: 1.4px;
+  color: var(--neb-text-faint);
+  text-transform: uppercase;
+}
+
+.navItemContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.liveBadge {
+  --size: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.6px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* ---------------- System status footer ---------------- */
+.status {
+  padding: 16px 16px 18px;
+  border-top: 1px solid var(--neb-border);
+}
+.statusTitle {
+  font-size: 0.68rem;
+  letter-spacing: 1.4px;
+  color: var(--neb-text-faint);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.statusRow {
+  margin-bottom: 14px;
+}
+.statusRowHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+  color: var(--neb-text-dim);
+}
+.statusRowHead span:last-child {
+  font-weight: 600;
+  color: var(--neb-text);
+}
+.statusMeta {
+  font-size: 0.72rem;
+  color: var(--neb-text-faint);
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+/* ---------------- Main content ---------------- */
+.main {
+  flex: 1 1 auto;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 26px 40px;
+}
+
+/* When the nav is collapsed, give the content room for the floating button */
+.collapsed .main {
+  padding-left: 72px;
+}
+
+/* Floating button to re-open the collapsed nav */
+.reopenBtn {
+  position: fixed;
+  top: 18px;
+  left: 16px;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(20, 40, 80, 0.2);
+}

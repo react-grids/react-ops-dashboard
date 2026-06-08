@@ -10,6 +10,12 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "igniteui-react": ["node_modules/igniteui-react/src/components.d.ts"],
+      "igniteui-react/grid-lite": ["node_modules/igniteui-react/src/grid-lite.d.ts"],
+      "igniteui-react-grids": ["node_modules/igniteui-react-grids/src/grids.d.ts"]
+    },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",

@@ -1,0 +1,234 @@
+/* ============================================================
+   NEBULA OPS theme — Material Light / Dark (runtime switch).
+   Accent hues are constant; surfaces/text flip via [data-theme].
+   ============================================================ */
+
+:root {
+  /* Accent anchors */
+  --ig-primary-500: #1693d4;
+  --ig-secondary-500: #b23ccb;
+  --ig-success-500: #18ac79;
+  --ig-info-500: #1693d4;
+  --ig-warn-500: #e8920f;
+  --ig-error-500: #e0556a;
+
+  /* Light palette: surface + gray anchors drive all Ignite component colors
+     (incl. the grid, which reads --ig-surface-500 in its shadow DOM). */
+  --ig-surface-500: #ffffff;
+  --ig-gray-500: #8a97a8;
+
+  --neb-cyan: #1693d4;
+  --neb-magenta: #b23ccb;
+  --neb-orange: #e8920f;
+  --neb-green: #18ac79;
+  --neb-purple: #6d57e0;
+
+  /* ---- Light surfaces (default) ---- */
+  --neb-bg-from: #eef1f8;
+  --neb-bg-mid: #e9eef6;
+  --neb-bg-to: #e3e9f3;
+  --neb-panel: #ffffff;
+  --neb-panel-2: #f3f6fb;
+  --neb-nav-bg: #ffffff;
+  --neb-border: #e2e8f1;
+  --neb-track: #e6eaf1;
+
+  --neb-text: #1e2a3a;
+  --neb-text-dim: #5d6b80;
+  --neb-text-faint: #93a0b3;
+
+  --neb-axis: #5d6b80;
+  --neb-grid: rgba(30, 42, 58, 0.10);
+  --neb-slice-outline: #ffffff;
+}
+
+/* ---- Dark theme: colors from the original NEBULA OPS mockup ---- */
+:root[data-theme='dark'] {
+  /* brighter cyan/magenta/orange to match the original neon-on-navy look */
+  --ig-primary-500: #36bdf2;
+  --ig-secondary-500: #c44ad6;
+  --ig-info-500: #36bdf2;
+  --ig-warn-500: #f5a623;
+
+  /* dark palette anchors — these darken the grid + all surface components */
+  --ig-surface-500: #13233b;
+  --ig-gray-500: #8aa0bd;
+  /* Dark gray RAMP (blue-tinted). The static light theme hardcodes the ramp at
+     light lightness (~98%), so we must invert it here or the grid stays white. */
+  --ig-gray-50: hsl(from var(--ig-gray-500) h s 13%);
+  --ig-gray-100: hsl(from var(--ig-gray-500) h s 20%);
+  --ig-gray-200: hsl(from var(--ig-gray-500) h s 30%);
+  --ig-gray-300: hsl(from var(--ig-gray-500) h s 46%);
+  --ig-gray-400: hsl(from var(--ig-gray-500) h s 60%);
+  --ig-gray-600: hsl(from var(--ig-gray-500) h s 80%);
+  --ig-gray-700: hsl(from var(--ig-gray-500) h s 88%);
+  --ig-gray-800: hsl(from var(--ig-gray-500) h s 94%);
+  --ig-gray-900: hsl(from var(--ig-gray-500) h s 98%);
+
+  --neb-cyan: #36bdf2;
+  --neb-magenta: #c44ad6;
+  --neb-orange: #f5a623;
+  --neb-green: #35d39a;
+  --neb-purple: #7b5cff;
+
+  --neb-bg-from: #0a0f1d;
+  --neb-bg-mid: #0b1729;
+  --neb-bg-to: #0e2138;
+  --neb-panel: #13233b;
+  --neb-panel-2: #0e1b2e;
+  --neb-nav-bg: #0b1422;
+  --neb-border: rgba(110, 150, 205, 0.16);
+  --neb-track: rgba(120, 150, 190, 0.22);
+
+  --neb-text: #e8eef7;
+  --neb-text-dim: #8fa3bd;
+  --neb-text-faint: #5c6f8a;
+
+  --neb-axis: #8fa3bd;
+  --neb-grid: rgba(140, 165, 200, 0.16);
+  --neb-slice-outline: #13233b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, var(--neb-bg-from) 0%, var(--neb-bg-mid) 45%, var(--neb-bg-to) 100%);
+  background-attachment: fixed;
+  color: var(--neb-text);
+  font-family: var(--ig-font-family, "Segoe UI", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Tile Manager / Tile chrome (solid panels) ---- */
+igc-tile-manager::part(base) {
+  background: transparent;
+}
+igc-tile::part(base) {
+  background: var(--neb-panel);
+  border: 1px solid var(--neb-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(20, 40, 80, 0.06);
+  overflow: hidden;
+}
+igc-tile[maximized]::part(base),
+igc-tile[fullscreen]::part(base) {
+  background: var(--neb-panel);
+  box-shadow: 0 12px 40px rgba(20, 40, 80, 0.18);
+}
+igc-tile::part(header) {
+  background: transparent;
+  padding: 14px 18px 4px;
+  color: var(--neb-text);
+}
+/* base as a flex column so the content area fills the tile height — incl. the
+   maximized / fullscreen states (so charts expand to fill the whole tile). */
+igc-tile::part(base) {
+  display: flex;
+  flex-direction: column;
+}
+igc-tile::part(content-container) {
+  color: var(--neb-text);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+igc-tile::part(trigger),
+igc-tile::part(trigger-side),
+igc-tile::part(trigger-bottom) {
+  background-color: var(--neb-cyan);
+}
+igc-tile [slot="title"] {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--neb-text);
+}
+
+/* ---- Avatars (clean colored circle, no default square behind) ---- */
+igc-avatar::part(base) {
+  background: transparent;
+}
+
+/* ---- Buttons ---- */
+igc-button.neb-primary-btn::part(base) {
+  background: var(--neb-cyan);
+  color: #fff;
+}
+/* Clean circular floating "open nav" button (no funky square box) */
+igc-icon-button.neb-fab::part(base) {
+  border-radius: 50%;
+  background: var(--neb-cyan);
+  color: #fff;
+}
+
+/* ---- Linear progress ---- */
+igc-linear-progress::part(track) {
+  background-color: var(--neb-track);
+}
+
+/* ---- Inputs ---- */
+igc-input::part(container) {
+  background: var(--neb-panel-2);
+}
+
+/* ---- Navigation drawer ----
+   position="relative" renders inline as a <nav> (no modal/backdrop), so it
+   occupies layout space and is NOT dismissed by clicking content. Toggling
+   `open` collapses it and the content reflows. */
+igc-nav-drawer {
+  height: 100%;
+}
+igc-nav-drawer::part(base) {
+  width: 256px;
+  background: var(--neb-nav-bg);
+  border-right: 1px solid var(--neb-border);
+}
+igc-nav-drawer::part(main) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+igc-nav-drawer-item {
+  margin: 1px 8px;
+}
+igc-nav-drawer-item::part(base) {
+  color: var(--neb-text-dim);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+igc-nav-drawer-item::part(base):hover {
+  background: rgba(22, 147, 212, 0.10);
+  color: var(--neb-text);
+}
+igc-nav-drawer-item[active]::part(base) {
+  background: linear-gradient(90deg, rgba(22, 147, 212, 0.18), rgba(22, 147, 212, 0.04));
+  color: var(--neb-cyan);
+  box-shadow: inset 2px 0 0 var(--neb-cyan);
+}
+igc-nav-drawer-item[active]::part(icon) {
+  color: var(--neb-cyan);
+}
+
+/* ---- Event Monitor grid: dense (small) + grouped rows ---- */
+.neb-grid {
+  --ig-size: var(--ig-size-small);
+  height: 100%;
+}
+
+/* ---- Tooltip ---- */
+igc-tooltip::part(base) {
+  background: var(--neb-panel);
+  color: var(--neb-text);
+  border: 1px solid var(--neb-border);
+  box-shadow: 0 8px 24px rgba(20, 40, 80, 0.18);
+  max-width: 280px;
+}

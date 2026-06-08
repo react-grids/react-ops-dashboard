@@ -1,0 +1,324 @@
+/* ---------------- Page header ---------------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.headerTitle {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+.headerSub {
+  color: var(--neb-text-dim);
+  font-size: 0.86rem;
+  margin-top: 4px;
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.search {
+  width: 260px;
+}
+
+/* ---------------- KPI tile ---------------- */
+.kpiTitle {
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--neb-text-dim);
+}
+.kpiBody {
+  padding: 4px 18px 18px;
+}
+.kpiValue {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.kpiValue b {
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.kpiUnit {
+  color: var(--neb-text-dim);
+  font-size: 0.95rem;
+}
+.kpiSub {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--neb-text-dim);
+}
+.kpiSubPositive {
+  color: var(--neb-green);
+}
+.kpiIcon {
+  --size: 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+/* ---------------- Chart toolbar row ---------------- */
+.chartToolbar {
+  padding: 0 12px;
+  min-height: 36px;
+}
+
+/* ---------------- Treemap ---------------- */
+.treemapWrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 260px;
+  padding: 0 12px 12px;
+}
+.treemapWrap > * {
+  position: absolute;
+  inset: 0 12px 12px;
+}
+
+/* ---------------- Generic widget body ---------------- */
+.widgetSub {
+  color: var(--neb-text-dim);
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-left: 8px;
+}
+.tileScroll {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- Chart container (charts need explicit size) ----------------
+   Charts size to their parent, and percentage heights need a definite parent
+   height — so use height:100% (not flex+min-height, which leaves the child 0-tall). */
+.chartContainer {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+}
+/* absolute-fill the chart against the real rendered box (avoids 0-height % chains) */
+.chartContainer > * {
+  position: absolute;
+  inset: 6px 12px 14px;
+}
+
+/* ---------------- Load distribution (donut) ---------------- */
+.donutWrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 16px 16px;
+}
+.donutChartArea {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 200px;
+}
+.donutChartArea > * {
+  position: absolute;
+  inset: 0;
+}
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.donutCenterLabel {
+  font-size: 0.66rem;
+  letter-spacing: 1.2px;
+  color: var(--neb-text-faint);
+  text-transform: uppercase;
+}
+.donutCenterValue {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.legend {
+  margin-top: 8px;
+}
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 0.86rem;
+}
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 9px;
+}
+.legendName {
+  flex: 1 1 auto;
+  color: var(--neb-text);
+}
+.legendValue {
+  color: var(--neb-text-dim);
+  font-weight: 600;
+}
+
+/* ---------------- Tile board bottom spacing ---------------- */
+.board {
+  display: block;
+  margin-bottom: 28px;
+}
+
+/* ---------------- Event monitor (grid) ---------------- */
+.gridWrap {
+  flex: 1 1 auto;
+  min-height: 240px;
+  padding: 2px 6px 8px;
+}
+.gridWrap igc-grid {
+  height: 100%;
+}
+.statePill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* module cell: category icon + name */
+.moduleCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.moduleIcon {
+  display: inline-flex;
+  color: var(--neb-cyan);
+  font-size: 1rem;
+}
+
+/* latency thresholds */
+.latLow { color: var(--neb-green); font-variant-numeric: tabular-nums; }
+.latMid { color: var(--neb-orange); font-variant-numeric: tabular-nums; }
+.latHigh { color: #cf3a52; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* load mini-bar */
+.loadCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.loadBar {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--neb-track);
+  overflow: hidden;
+}
+.loadFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.loadVal {
+  width: 34px;
+  text-align: right;
+  font-size: 0.74rem;
+  color: var(--neb-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* sparkline cell */
+.sparkCell {
+  display: block;
+  width: 120px;
+  height: 28px;
+}
+.sparkCell > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------- Widget info tooltip ---------------- */
+.infoIcon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--neb-text-faint);
+  cursor: help;
+  font-size: 1.05rem;
+}
+.infoIcon:hover {
+  color: var(--neb-cyan);
+}
+.infoTip {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.infoTipHead {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--neb-text);
+}
+.infoTipList {
+  margin: 0;
+  padding-left: 16px;
+}
+.infoTipList code {
+  color: var(--neb-cyan);
+  font-size: 0.78rem;
+}
+.infoTipNote {
+  margin-top: 8px;
+  color: var(--neb-text-dim);
+}
+
+/* ---------------- Sensor blocks ---------------- */
+.sensors {
+  padding: 6px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sensorRow {
+  display: grid;
+  grid-template-columns: 64px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+}
+.sensorLabel {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--neb-text-dim);
+}
+.sensorValue {
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.sensorFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--neb-text-dim);
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--neb-border);
+}
+.sensorFooter b {
+  color: var(--neb-text);
+}
