@@ -9,6 +9,7 @@ import {
   IgrGridToolbarTitle,
   IgrGridToolbarPinning,
   IgrGridToolbarHiding,
+  IgrGridToolbarExporter,
 } from 'igniteui-react-grids';
 import { IgrSparkline } from 'igniteui-react-charts';
 import { EVENT_LOG, type EventState } from '../mock-data';
@@ -138,6 +139,7 @@ export default function EventMonitor() {
             <IgrGridToolbarActions>
               <IgrGridToolbarPinning />
               <IgrGridToolbarHiding />
+              <IgrGridToolbarExporter exportExcel={true} ></IgrGridToolbarExporter>
             </IgrGridToolbarActions>
           </IgrGridToolbar>
 
